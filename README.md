@@ -8,6 +8,8 @@ this repo is the stuff i read and checked, condensed so nobody has to scroll 130
 
 i'm not a threadstone person, i just read a lot. if something here is wrong, tell me and i'll fix it.
 
+new to all this? read [docs/history.md](docs/history.md) first, it explains the words and why things stop working after 1.12.
+
 ## tl;dr
 
 - bedrock has **no loot table** at all. breaking it (piston + tnt) gives you nothing.
@@ -51,10 +53,10 @@ in 1.12 the chain is 3 bugs stacked:
 2. **word tearing.** with more than 256 blockstates in a subchunk each block takes 13 bits, and 64 isn't a multiple of 13, so some entries are split across two longs. two threads writing at once mix bits and you get blocks that shouldn't exist (anvil + water = command block, that kind of thing).
 3. **falling block swap.** swap the block inside a falling block entity for the illegal one, drop it on a torch, it pops the item.
 
-in 1.21:
+in 1.21 (full version by version timeline in [docs/history.md](docs/history.md)):
 
-- the beacon glass thread is gone. it was only 1.8 to 1.12.2.
-- `SimpleBitStorage` (since 1.16) packs `64 / bits` values per long and pads the rest, so an entry never sits in two longs. no word tearing.
+- the beacon glass thread is gone. it's still there in 1.13.2, but from 1.14 stained glass doesn't call the beacon async anymore.
+- since 1.16 the bit storage (`BitStorage`, now `SimpleBitStorage`) packs `64 / bits` values per long and pads the rest, so an entry never sits in two longs. no word tearing.
 - `PalettedContainer` reads palette + storage from a single `volatile` snapshot, and two threads writing at once crash on purpose (`ThreadingDetector`).
 - neighbor updates aren't recursive anymore. since 1.19 they go through a queue (`CollectingNeighborUpdater`) with a chained update limit, so classic suppression is way weaker.
 - and even if you got a bedrock *block* somewhere weird, the falling block never re-reads the world, so there's no "swap" step to abuse.
@@ -81,6 +83,7 @@ if a new version adds any of that, this whole thing needs a recheck. [docs/reche
 
 ## docs
 
+- [docs/history.md](docs/history.md): start here. the words, the 1.12 recipe, and which version broke each piece
 - [docs/sinks.md](docs/sinks.md): every place that makes an item out of a block, and why each one is dead
 - [docs/falling-blocks.md](docs/falling-blocks.md): where a falling block gets its state from, NBT sources, version diffs
 - [docs/async-1.21.4.md](docs/async-1.21.4.md): the bundle async, checked against the code

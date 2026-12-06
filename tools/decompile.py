@@ -49,8 +49,11 @@ def decompile(entry):
     inner = os.path.join(work, "server.jar")
     with zipfile.ZipFile(bundler) as z:
         names = [n for n in z.namelist() if n.startswith("META-INF/versions/") and n.endswith(".jar")]
-        with z.open(names[0]) as s, open(inner, "wb") as d:
-            shutil.copyfileobj(s, d)
+        if names:
+            with z.open(names[0]) as s, open(inner, "wb") as d:
+                shutil.copyfileobj(s, d)
+        else:  # pre-1.18: the server jar is not a bundler
+            shutil.copyfile(bundler, inner)
     jar = inner
     if "server_mappings" in dl:
         maps = os.path.join(work, "server.txt")

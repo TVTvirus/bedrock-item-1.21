@@ -10,7 +10,7 @@ download into `tools/`:
 - Vineflower: https://github.com/Vineflower/vineflower/releases → `tools/vineflower.jar`
 - Reconstruct: https://github.com/LXGaming/Reconstruct/releases → `tools/reconstruct.jar` (applies Mojang's mappings. 26.1+ ships unobfuscated, so it's skipped there)
 
-then:
+then (works for old versions too, pre-1.18 jars just skip the bundler step):
 
 ```
 python -I tools/decompile.py 26.4
